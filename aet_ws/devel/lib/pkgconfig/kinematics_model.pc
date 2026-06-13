@@ -1,0 +1,8 @@
+prefix=/home/zzk/ZZK/AET/aet_ws/devel
+
+Name: kinematics_model
+Description: Description of kinematics_model
+Version: 0.0.0
+Cflags: -I/home/zzk/ZZK/AET/aet_ws/src/kinematics_model/include
+Libs: -L${prefix}/lib -lkinematics_model
+Requires: roscpp roslib message_runtime std_msgs

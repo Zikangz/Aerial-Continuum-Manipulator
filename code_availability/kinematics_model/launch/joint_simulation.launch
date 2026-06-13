@@ -1,0 +1,38 @@
+<launch>
+  <!-- =========================================================== -->
+  <!--  AET Joint Simulation                                       -->
+  <!--  UAV + 3-section continuum arm co-simulation                -->
+  <!--                                                            -->
+  <!--  TF tree:   world -> base_link -> arm_base -> [disks]       -->
+  <!--                                                            -->
+  <!--  Usage:                                                     -->
+  <!--    roslaunch kinematics_model joint_simulation.launch       -->
+  <!--                                                            -->
+  <!--  Teleop (in another terminal):                              -->
+  <!--    rosrun kinematics_model teleop_keyboard                  -->
+  <!-- =========================================================== -->
+
+  <arg name="gui"        default="true"/>
+  <arg name="rviz_config" default="$(find kinematics_model)/rviz/joint_simulation.rviz"/>
+
+  <!-- URDF model (UAV + propellers + camera + arm mount) -->
+  <param name="robot_description"
+         textfile="$(find kinematics_model)/urdf/robot_model.urdf"/>
+
+  <!-- Static transforms from URDF (propellers, camera, arm mount) -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher"
+        type="robot_state_publisher" output="screen">
+    <param name="publish_frequency" value="50.0"/>
+  </node>
+
+  <!-- Core simulator: UAV dynamics + arm kinematics + TF + markers -->
+  <node name="aet_joint_simulator" pkg="kinematics_model"
+        type="aet_joint_simulator" output="screen">
+    <param name="disks_per_section" value="7"/>
+    <param name="section_length"    value="0.21"/>
+  </node>
+
+  <!-- RViz (optional) -->
+  <node if="$(arg gui)" name="rviz" pkg="rviz" type="rviz"
+        args="-d $(arg rviz_config)" required="false"/>
+</launch>

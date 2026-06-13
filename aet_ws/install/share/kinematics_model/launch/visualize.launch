@@ -1,0 +1,21 @@
+<launch>
+  <!-- AET basic visualization (UAV + arm model in RViz) -->
+
+  <arg name="gui"        default="true"/>
+  <arg name="rviz_config" default="$(find kinematics_model)/rviz/model_visualization.rviz"/>
+
+  <param name="robot_description"
+         textfile="$(find kinematics_model)/urdf/robot_model.urdf"/>
+
+  <node name="robot_state_publisher" pkg="robot_state_publisher"
+        type="robot_state_publisher" output="screen"/>
+
+  <node name="aet_joint_simulator" pkg="kinematics_model"
+        type="aet_joint_simulator" output="screen">
+    <param name="disks_per_section" value="7"/>
+    <param name="section_length"    value="0.21"/>
+  </node>
+
+  <node if="$(arg gui)" name="rviz" pkg="rviz" type="rviz"
+        args="-d $(arg rviz_config)"/>
+</launch>

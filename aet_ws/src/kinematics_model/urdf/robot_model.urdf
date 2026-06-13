@@ -1,0 +1,123 @@
+<?xml version="1.0"?>
+<robot name="aet">
+
+  <material name="black"><color rgba="0.2 0.2 0.2 1"/></material>
+  <material name="dark_grey"><color rgba="0.35 0.35 0.35 1"/></material>
+  <material name="white"><color rgba="0.95 0.95 0.95 1"/></material>
+
+  <!-- ============================================ -->
+  <!-- base_link = UAV body (root of robot tree)    -->
+  <!-- The simulator broadcasts world -> base_link   -->
+  <!-- with the full 6-DOF UAV pose.                -->
+  <!-- ============================================ -->
+  <link name="base_link">
+    <visual>
+      <!--
+        uav.STL has its mesh origin near a corner. After scale=0.0033333333 and
+        roll=90deg, this offset places the mesh center on base_link in X/Y,
+        so arm_mount is directly below the UAV body.
+      -->
+      <origin rpy="1.5707963 0 0" xyz="-1.2025 0.7207 0.0"/>
+      <geometry>
+        <mesh filename="package://kinematics_model/urdf/uav.STL" scale="0.0033333333 0.0033333333 0.0033333333"/>
+      </geometry>
+      <material name="dark_grey"/>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry><box size="0.30 0.30 0.08"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="0.8"/>
+      <origin xyz="0 0 0.02"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.015"/>
+    </inertial>
+  </link>
+
+  <!-- ============================================ -->
+  <!-- Propellers (4x, fixed to base_link)          -->
+  <!-- Visuals are disabled: uav.STL already includes the UAV geometry. -->
+  <!-- ============================================ -->
+  <link name="propeller_1">
+    <!--
+    <visual>
+      <geometry><cylinder length="0.005" radius="0.12"/></geometry>
+      <material name="white"/>
+    </visual>
+    -->
+  </link>
+  <joint name="prop1_joint" type="fixed">
+    <parent link="base_link"/><child link="propeller_1"/>
+    <origin rpy="0 0 0" xyz=" 0.12  0.12 0.04"/>
+  </joint>
+
+  <link name="propeller_2">
+    <!--
+    <visual>
+      <geometry><cylinder length="0.005" radius="0.12"/></geometry>
+      <material name="white"/>
+    </visual>
+    -->
+  </link>
+  <joint name="prop2_joint" type="fixed">
+    <parent link="base_link"/><child link="propeller_2"/>
+    <origin rpy="0 0 0" xyz="-0.12 -0.12 0.04"/>
+  </joint>
+
+  <link name="propeller_3">
+    <!--
+    <visual>
+      <geometry><cylinder length="0.005" radius="0.12"/></geometry>
+      <material name="white"/>
+    </visual>
+    -->
+  </link>
+  <joint name="prop3_joint" type="fixed">
+    <parent link="base_link"/><child link="propeller_3"/>
+    <origin rpy="0 0 0" xyz=" 0.12 -0.12 0.04"/>
+  </joint>
+
+  <link name="propeller_4">
+    <!--
+    <visual>
+      <geometry><cylinder length="0.005" radius="0.12"/></geometry>
+      <material name="white"/>
+    </visual>
+    -->
+  </link>
+  <joint name="prop4_joint" type="fixed">
+    <parent link="base_link"/><child link="propeller_4"/>
+    <origin rpy="0 0 0" xyz="-0.12  0.12 0.04"/>
+  </joint>
+
+  <!-- ============================================ -->
+  <!-- Arm mounting plate (fixed under UAV)         -->
+  <!-- ============================================ -->
+  <link name="arm_mount">
+    <visual>
+      <geometry><box size="0.15 0.15 0.02"/></geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+  <joint name="arm_mount_joint" type="fixed">
+    <parent link="base_link"/><child link="arm_mount"/>
+    <origin rpy="0 0 0" xyz="0 0 -0.08"/>
+  </joint>
+
+  <!-- ============================================ -->
+  <!-- Camera (fixed under UAV, angled forward)     -->
+  <!-- ============================================ -->
+  <link name="camera_link">
+    <!--
+    <visual>
+      <geometry><box size="0.09 0.025 0.025"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+    -->
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/><child link="camera_link"/>
+    <origin rpy="0 0.5236 0" xyz="0.15 0 -0.02"/>
+  </joint>
+
+</robot>
